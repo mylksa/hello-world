@@ -8,4 +8,4 @@ value_entered_float = float(value_entered)
 squared_value = value_entered_float ** 2
 rounded_value = round(squared_value, 2)
 print(f"The squared value of {value_entered_float} is {rounded_value}")
-print(f"The valur without rounding is {squared_value}")
+print(f"The value without rounding is {squared_value}")
