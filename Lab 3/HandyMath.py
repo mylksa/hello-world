@@ -20,3 +20,7 @@ def exponential(base, power):
 # function to return the maximum of two numbers
 def max(a, b):
     return a if a > b else b
+
+# function to return the minimum of two numbers
+def min(a, b):
+    return a if a < b else b
