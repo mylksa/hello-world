@@ -24,3 +24,16 @@ def max(a, b):
 # function to return the minimum of two numbers
 def min(a, b):
     return a if a < b else b
+
+# function that takes two numbers x, y and a function name as arguments.
+# then returns string.
+def describe(x, y, func):
+    result = func(x, y)
+    return f"The function {func.__name__}({x}, {y}) = {result}"
+
+x = float(input("Enter the first number: "))
+y = float(input("Enter the second number: "))
+print(describe(x, y, max))
+print(describe(x, y, min))
+print(describe(x, y, midpoint))
+print(describe(x, y, exponential))
