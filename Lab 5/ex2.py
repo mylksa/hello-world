@@ -22,3 +22,4 @@ print(trips)
 
 tripNum = int(input("What trip do you want?: "))
 print(f"Duration: {trips['miles'][tripNum - 1]} miles, Fare: ${trips['fares'][tripNum - 1]:.2f}")
+
