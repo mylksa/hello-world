@@ -32,3 +32,4 @@ with open("taxi_1000.csv", "r") as csv_file:
     print(f"Total Fare: ${total_fare:,.2f}")
     print(f"Average Fare: ${average_fare:,.2f}")
     print(f"Max Distance: {max_distance:,.2f}")
+ 
