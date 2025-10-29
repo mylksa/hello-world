@@ -16,3 +16,23 @@ print(df_big_homes.head(10))
 
 # look at the data types
 print(df_big_homes.info())
+
+# convert columns to appropriate data types
+df_big_homes["sale_price"] = pd.to_numeric(df_big_homes["sale_price"], errors="coerce")
+df_big_homes["land_sqft"] = pd.to_numeric(df_big_homes["land_sqft"], errors="coerce")
+df_big_homes["gross_sqft"] = pd.to_numeric(df_big_homes["gross_sqft"], errors="coerce")
+
+# drop rows with missing data
+df_big_homes = df_big_homes.dropna()
+# drop duplicate rows
+df_big_homes = df_big_homes.drop_duplicates ()
+
+# prnt out the first 10 rows of the cleaned dataframe
+print("After dropping nulls and duplicates\n", df_big_homes.head(10))
+
+df_big_homes = df_big_homes[df_big_homes["sale_price"] > 0]
+print("After dropping 0 sales\n", df_big_homes.head(10))
+
+# calculate the average sales price
+average_price = df_big_homes["sale_price"].mean()
+print(f"The average sales price of homes with 500 or more units is ${average_price:,.2f}.")
