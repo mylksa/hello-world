@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "name": "Player",
+    "score": 3,
+    "total": 5,
+    "time": 14.73,
+    "timestamp": "2025-11-13 00:21:28"
+  },
+  {
+    "name": "amanda",
+    "score": 5,
+    "total": 5,
+    "time": 12.47,
+    "timestamp": "2025-11-13 00:21:56"
+  }
+]
