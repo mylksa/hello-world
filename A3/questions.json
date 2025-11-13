@@ -1,0 +1,22 @@
+{
+  "What animal is this?": {
+    "options": ["Panda", "Koala", "Raccoon", "Polar Bear"],
+    "explanation": "The black-and-white bear with distinctive eye patches is a giant panda."
+  },
+  "Which country's flag is this?": {
+    "options": ["France", "Italy", "Netherlands", "Luxembourg"],
+    "explanation": "Vertical blue-white-red stripes represent the flag of France."
+  },
+  "What planet is known as the Red Planet?": {
+    "options": ["Mars", "Jupiter", "Venus", "Saturn"],
+    "explanation": "Mars appears reddish due to iron oxide, which is why it’s called the Red Planet."
+  },
+  "Who is this historical figure?": {
+    "options": ["Albert Einstein", "Isaac Newton", "Nikola Tesla", "Stephen Hawking"],
+    "explanation": "Albert Einstein is known for the theory of relativity and the equation E = mc²."
+  },
+  "Which logo is this?": {
+    "options": ["Nike", "Adidas", "Puma", "Reebok"],
+    "explanation": "The simple checkmark-like ‘swoosh’ is Nike’s logo."
+  }
+}

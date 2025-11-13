@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Quiz</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .bar { width: 100%; height: 12px; background: #eee; border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
+    .bar > div { height: 100%; background: #4caf50; width: {{ progress }}%; transition: width 0.3s ease; }
+    .error { color: #b00020; margin-bottom: 0.5rem; }
+    .qbox { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    button { padding: 0.5rem 0.9rem; cursor: pointer; margin-top: 0.8rem; }
+    label { display: block; margin: 0.4rem 0; }
+  </style>
+</head>
+<body>
+  <!-- Simple progress bar (Extra credit 8). Width comes from 'progress' variable -->
+  <div class="bar"><div></div></div>
+
+  <h1>Question {{ qnum }} of {{ total }}</h1>
+
+  <div class="qbox">
+    <h2>{{ question }}</h2>
+
+    <!-- If user tried to submit without selecting, show friendly validation (Req 7) -->
+    {% if validation_msg %}
+      <div class="error">{{ validation_msg }}</div>
+    {% endif %}
+
+    <!-- Radio options post back to /quiz; Flask reads 'answer' in request.form -->
+    <form method="POST">
+      {% for opt in options %}
+        <label><input type="radio" name="answer" value="{{ opt }}"> {{ opt }}</label>
+      {% endfor %}
+      <button type="submit">Submit Answer</button>
+    </form>
+  </div>
+</body>
+</html>

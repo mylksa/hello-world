@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Quiz Home</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* Simple, readable UI without extra packages */
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    header { margin-bottom: 1rem; }
+    .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .error { color: #b00020; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+    th { background: #f7f7f7; }
+    button { padding: 0.5rem 0.9rem; cursor: pointer; }
+    input[type="text"] { padding: 0.4rem; width: 220px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to the Quiz</h1>
+    {% if username %}
+      <p>Hello, <strong>{{ username }}</strong> — welcome back!</p>
+    {% else %}
+      <p>Please enter your name to get started.</p>
+    {% endif %}
+  </header>
+
+  {% if not username %}
+    <section class="card">
+      <form method="POST" action="{{ url_for('home') }}">
+        <!-- This input captures the user's name (Req 1) -->
+        <label for="name">Name:</label>
+        <input id="name" name="name" type="text">
+        <button type="submit">Save</button>
+        <!-- This shows a validation message if name was blank (Req 7) -->
+        {% if need_name_msg %}<div class="error">{{ need_name_msg }}</div>{% endif %}
+      </form>
+    </section>
+  {% endif %}
+
+  <section class="card">
+    <!-- This button posts to /start to begin a new quiz run -->
+    <form method="POST" action="{{ url_for('start') }}">
+      <button type="submit">Start New Quiz</button>
+      <a href="{{ url_for('reset_user') }}" style="margin-left:0.5rem;">Reset User</a>
+    </form>
+  </section>
+
+  {% if user_history %}
+    <section class="card">
+      <h2>Your History</h2>
+      <!-- This table shows the user's past scores pulled from scores.json (Req 1) -->
+      <table>
+        <thead><tr><th>Score</th><th>Total</th><th>Time (s)</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for s in user_history|reverse %}
+            <tr>
+              <td>{{ s.score }}</td>
+              <td>{{ s.total }}</td>
+              <td>{{ s.time }}</td>
+              <td>{{ s.timestamp }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+
+  {% if leaderboard %}
+    <section class="card">
+      <h2>Top 10 Leaderboard</h2>
+      <!-- This table shows top 10 scores to motivate users -->
+      <table>
+        <thead><tr><th>Rank</th><th>Name</th><th>Score</th><th>Total</th><th>Time (s)</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for row in leaderboard %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.score }}</td>
+              <td>{{ row.total }}</td>
+              <td>{{ row.time }}</td>
+              <td>{{ row.timestamp }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+</body>
+</html>

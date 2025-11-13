@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Final Result</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+    th { background: #f7f7f7; }
+    .actions { display: flex; gap: 0.5rem; }
+    a.button, button { display: inline-block; margin-top: 0.8rem; padding: 0.4rem 0.8rem; border: 1px solid #333; border-radius: 6px; text-decoration: none; }
+    .explain { color: #333; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Quiz Complete</h1>
+    <p><strong>User:</strong> {{ username }}</p>
+    <p><strong>Score:</strong> {{ score }} / {{ total }}</p>
+    <p><strong>Time Taken:</strong> {{ time_taken }} seconds</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('home') }}">Back to Home</a>
+      <form method="POST" action="{{ url_for('start') }}">
+        <button type="submit">Try Again</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Req 9: Review each question with user answer, correct answer, and explanation (if available) -->
+  {% if answers and answers|length > 0 %}
+    <div class="card">
+      <h2>Review</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Correct Answer</th>
+            <th>Explanation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in answers %}
+            <tr>
+              <td>{{ a.question }}</td>
+              <td>{{ a.selected }}</td>
+              <td>{{ a.correct }}</td>
+              <td class="explain">
+                {% if a.explanation %}
+                  {{ a.explanation }}
+                {% else %}
+                  No explanation provided.
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</body>
+</html>
