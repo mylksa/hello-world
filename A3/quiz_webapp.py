@@ -100,6 +100,8 @@ def home():
     user_history = [s for s in scores if s.get("name") == username] if username else []
 
     # Build a dictionary of best scores per user for the leaderboard.
+    # This logic was generated using ChatGPT with the prompt:
+    # “Modify the leaderboard so each user appears only once and only their highest score is shown.”
     # Key = user name, value = their best score record.
     best_by_user = {}
     for s in scores:
@@ -182,6 +184,9 @@ def quiz():
         })
 
         # If this was the last question, stop the timer now and store final elapsed time.
+        # This block was generated using ChatGPT when prompted:
+        # “Stop the timer as soon as the user submits the last answer so the time does not continue increasing.”
+        # The logic below freezes the elapsed time by calculating it immediately after the final answer is submitted.
         # We compare idx (0-based) with len(quiz) - 1 (index of last question).
         if idx == len(quiz) - 1:
             start_ts = session.get("start_ts")  # Retrieve quiz start timestamp from session
