@@ -1,22 +1,26 @@
 {
-  "What animal is this?": {
+  "Which animal has black-and-white fur and mainly eats bamboo?": {
     "options": ["Panda", "Koala", "Raccoon", "Polar Bear"],
-    "explanation": "The black-and-white bear with distinctive eye patches is a giant panda."
+    "explanation": "Pandas are known for eating bamboo and having distinctive black-and-white fur."
   },
-  "Which country's flag is this?": {
+
+  "Which country has a flag with three vertical stripes colored blue, white, and red?": {
     "options": ["France", "Italy", "Netherlands", "Luxembourg"],
-    "explanation": "Vertical blue-white-red stripes represent the flag of France."
+    "explanation": "The French flag has vertical blue-white-red stripes."
   },
-  "What planet is known as the Red Planet?": {
+
+  "Which planet in our solar system is known as the Red Planet?": {
     "options": ["Mars", "Jupiter", "Venus", "Saturn"],
-    "explanation": "Mars appears reddish due to iron oxide, which is why it’s called the Red Planet."
+    "explanation": "Mars appears red due to iron oxide on its surface."
   },
-  "Who is this historical figure?": {
+
+  "Which famous physicist developed the theory of relativity?": {
     "options": ["Albert Einstein", "Isaac Newton", "Nikola Tesla", "Stephen Hawking"],
-    "explanation": "Albert Einstein is known for the theory of relativity and the equation E = mc²."
+    "explanation": "Einstein created the theory of relativity and the equation E = mc²."
   },
-  "Which logo is this?": {
+
+  "Which brand is known for its 'swoosh' logo?": {
     "options": ["Nike", "Adidas", "Puma", "Reebok"],
-    "explanation": "The simple checkmark-like ‘swoosh’ is Nike’s logo."
+    "explanation": "The Nike ‘swoosh’ is one of the most famous logos in the world."
   }
 }

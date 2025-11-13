@@ -1,29 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Answer Feedback</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-    .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; }
-    .ok { color: #2e7d32; }
-    .bad { color: #b00020; }
-    a.button { display: inline-block; margin-top: 0.8rem; padding: 0.4rem 0.8rem; border: 1px solid #333; border-radius: 6px; text-decoration: none; }
-  </style>
+    <title>Question Result</title>
+    <meta charset="UTF-8">
+    <style>
+        /* Use a consistent font and layout across pages */
+        body {
+            font-family: Arial, sans-serif;  /* This keeps it from switching to Times New Roman */
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 0.5em;
+        }
+
+        .feedback-correct {
+            color: green;
+            font-weight: bold;
+        }
+
+        .feedback-incorrect {
+            color: red;
+            font-weight: bold;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .button-link {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #007bff;
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Feedback</h1>
-    <p><strong>Question:</strong> {{ question }}</p>
-    <p><strong>Your Answer:</strong> {{ selected }}</p>
+    <h1>Your Question Result</h1>
+
+    <h2>{{ question }}</h2>
+
+    <h3>Your answer: {{ selected }}</h3>
+    <h3>Correct answer: {{ correct }}</h3>
+
     {% if is_correct %}
-      <p class="ok"><strong>Correct!</strong></p>
+        <p class="feedback-correct">✅ Correct!</p>
     {% else %}
-      <p class="bad"><strong>Incorrect.</strong> Correct answer: {{ correct }}</p>
+        <p class="feedback-incorrect">❌ Incorrect.</p>
     {% endif %}
-    <!-- Next question link returns to /quiz which will advance to the next index -->
-    <p><a class="button" href="{{ url_for('quiz') }}">Next Question</a></p>
-  </div>
+
+    {% if explanation %}
+        <p class="explanation">Explanation: {{ explanation }}</p>
+    {% endif %}
+
+    <p>
+        <a class="button-link" href="{{ url_for('quiz') }}">Next question</a>
+    </p>
 </body>
 </html>
