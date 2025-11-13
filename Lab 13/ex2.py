@@ -23,7 +23,7 @@ def success(username):
     return render_template('success.html', username=username)
 
 
-USERS = {"manda": "manda123",
+USERS = {"port": "port123",
          "kazman": "kazman123"
          }
 

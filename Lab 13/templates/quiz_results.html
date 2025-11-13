@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+</head>
+<body>
+    <h1>Quiz Finished!</h1>
+    <p>Your score: {{ score }} / {{ total_questions }}</p>
+
+    <!-- In the full version we could show personal best, champion, time, etc. -->
+
+    <p>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </p>
+</body>
+</html>

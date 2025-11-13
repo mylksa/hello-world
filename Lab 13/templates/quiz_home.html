@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Home</title>
+</head>
+<body>
+    <h1>Welcome to Amanda's Quiz!</h1>
+    <p>This is the web (Flask) version of my Assignment 1 quiz game.</p>
+    <p>Click the button below to start.</p>
+
+    <form action="{{ url_for('start_quiz') }}" method="get">
+        <button type="submit">Start Quiz</button>
+    </form>
+</body>
+</html>

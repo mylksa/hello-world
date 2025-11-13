@@ -1,0 +1,37 @@
+{
+  "What animal is this?": [
+    "Panda",
+    "Koala",
+    "Raccoon",
+    "Polar Bear",
+    "media/panda.webp"
+  ],
+  "Which country's flag is this?": [
+    "France",
+    "Italy",
+    "Netherlands",
+    "Luxembourg",
+    "media/france.png"
+  ],
+  "What planet is known as the Red Planet?": [
+    "Mars",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "media/mars.jpg"
+  ],
+  "Who is this historical figure?": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Nikola Tesla",
+    "Stephen Hawking",
+    "media/einstein.jpg"
+  ],
+  "Which logo is this?": [
+    "Nike",
+    "Adidas",
+    "Puma",
+    "Reebok",
+    "media/nike.webp"
+  ]
+}
