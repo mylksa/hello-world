@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Listener Type</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #FFE5EC, #E4D9FF, #B8E9FF, #D6FFF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Inner box uses same gradient as background, but soft and semi-transparent */
+        .inner-box {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 229, 236, 0.326),
+                rgba(228, 217, 255, 0.328),
+                rgba(184, 233, 255, 0.299),
+                rgba(214, 255, 246, 0.529)
+            );
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 15px 0 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        h1, h2 {
+            margin-bottom: 0.5em;
+        }
+
+        .label {
+            font-size: 0.9em;
+            color: #555555b1;
+        }
+
+        a.btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            background-color: #8A8FD8;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        a.btn:hover {
+            background-color: #777bc5;
+        }
+
+        a {
+            color: #5a5fb3;
+        }
+    </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your Listener Type</h1>
+
+    <div class="inner-box">
+        <h2>Type: {{ mbti.type }}</h2>
+        <p>{{ mbti.description }}</p>
+
+        <p class="label">
+            This type is inferred from your variety score, how often you replay favorites,
+            and when you listen most ({{ summary.listening_most }}).
+        </p>
+    </div>
+
+    <p>
+        <a href="{{ url_for('aura_page') }}" class="btn">
+            Reveal my aura
+        </a>
+    </p>
+
+    <p class="label">
+        or <a href="{{ url_for('horoscope_page') }}">go back to your music horoscope</a>.
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spotify Horoscope & Aura Analyzer</title>
+</head>
+<body>
+
+    <h1>Upload Your Spotify Data</h1>
+
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <label for="history_file">Upload Spotify StreamingHistory JSON:</label><br><br>
+        <input type="file" name="history_file" id="history_file" accept=".json"><br><br>
+        <button type="submit">Upload</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+</body>
+</html>

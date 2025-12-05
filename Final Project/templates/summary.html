@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Music Horoscope & Aura Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 0.5em;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .upload-box {
+            border: 1px solid #ccc;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .section-block {
+            margin-top: 24px;
+            padding-top: 8px;
+            border-top: 1px solid #ddd;
+        }
+
+        button {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #007bff;
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        img.chart {
+            max-width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .label-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: #f0f4ff;
+            border: 1px solid #c3d3ff;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spotify Music Horoscope & Aura Analyzer</h1>
+    <p>
+        Upload your Spotify streaming history JSON to see a summary of your listening habits,
+        a music horoscope, an MBTI-style listener type, and a visual mood aura map.
+    </p>
+
+    <div class="upload-box">
+        <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <label for="history_file">Choose your Streaming_History_Audio JSON file:</label><br><br>
+            <input type="file" name="history_file" id="history_file" accept=".json">
+            <button type="submit">Upload</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+
+    {% if summary %}
+        <div class="section-block">
+            <h2>Listening Habit Summary</h2>
+
+            <h3>Basic Listening Stats</h3>
+            <p><strong>Total plays analyzed:</strong> {{ summary.total_plays }}</p>
+            <p><strong>Total time listened:</strong> {{ summary.total_minutes }} minutes</p>
+            <p><strong>Your first logged track:</strong> {{ summary.first_track }}</p>
+            <p>
+                <strong>Top artist:</strong> {{ summary.top_artist }}
+                ({{ summary.top_artist_minutes }} minutes listened)
+            </p>
+
+            <h3>Listening Patterns</h3>
+            <p><strong>Unique tracks played:</strong> {{ summary.unique_tracks }}</p>
+            <p><strong>Variety score:</strong> {{ summary.variety_score }} (0–1 scale)</p>
+            <p><strong>Top-10 tracks share:</strong> {{ summary.top10_share }} of your total plays</p>
+            <p><strong>When you listen most:</strong> {{ summary.time_pattern }}</p>
+
+            <p>
+                These patterns power your Music Horoscope, MBTI-style listener type,
+                and Mood Aura Map shown below.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2>Your Top Artists</h2>
+            <p>This chart shows which artists you spend the most time with.</p>
+            <img class="chart" src="{{ url_for('static', filename='top_artists.png') }}" alt="Top Artists Bar Chart">
+        </div>
+
+        {% if horoscope %}
+        <div class="section-block">
+            <h2>Music Horoscope</h2>
+            <p>
+                <span class="label-pill">Music Sign: {{ horoscope.sign }}</span>
+            </p>
+            <p>{{ horoscope.text }}</p>
+        </div>
+        {% endif %}
+
+        {% if mbti %}
+        <div class="section-block">
+            <h2>MBTI-Style Listener Type</h2>
+            <p>
+                <span class="label-pill">Listener Type: {{ mbti.code }}-like</span>
+            </p>
+            <p>{{ mbti.text }}</p>
+        </div>
+        {% endif %}
+
+        <div class="section-block">
+            <h2>Your Mood Aura Map</h2>
+            <p>
+                This heatmap shows how your listening is distributed across the day and how
+                “deep” your sessions tend to be (quick skips, normal sessions, or long deep dives).
+            </p>
+            <img class="chart" src="{{ url_for('static', filename='aura_heatmap.png') }}" alt="Aura Heatmap">
+            {% if aura_description %}
+                <p><strong>Aura description:</strong> {{ aura_description }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

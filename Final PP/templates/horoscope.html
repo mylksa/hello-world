@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Music Horoscope</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #473472c1, #53629e97, #87bac3af, #D6F4ED);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .inner-box {
+            background: linear-gradient(135deg, #473472ab, #53629e91, #87bac392, #d6f4eda7);
+            border-radius: 16px;
+            padding: 18px;
+            margin: 15px 0;
+            color: #fff;
+        }
+
+        h1, h2 {
+            margin-bottom: 0.5em;
+        }
+
+        .label {
+            font-size: 0.9em;
+            color: #473472ab;
+        }
+
+        a.btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid #53629E;
+            background-color: #53629E;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        a.btn:hover {
+            background-color: #4b588f;
+        }
+
+        a {
+            color: #32406f;
+        }
+    </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your Music Horoscope</h1>
+
+    <div class="inner-box">
+        <h2>Your music sign: {{ horoscope.sign }}</h2>
+        <p>{{ horoscope.text }}</p>
+
+        <p class="label">
+            Based on your variety score ({{ summary.variety_score }})
+            and when you listen most ({{ summary.listening_most }}).
+        </p>
+    </div>
+
+    <p>
+        <a href="{{ url_for('mbti_page') }}" class="btn">
+           See my listener type
+        </a>
+    </p>
+
+    <p class="label">
+        or <a href="{{ url_for('summary_page') }}">go back to your listening summary</a>.
+    </p>
+  </div>
+</body>
+</html>

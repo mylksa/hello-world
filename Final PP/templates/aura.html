@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Mood Aura Map</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #d7b1f6, #f29bc15f, #C2E2FA, #a29bbe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .inner-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 15px 0 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        h1, h2 {
+            margin-bottom: 0.5em;
+        }
+
+        .aura-img {
+            max-width: 100%;
+            max-height: 380px;
+            border-radius: 18px;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .aura-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 0.3em;
+        }
+
+        a.btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid #f29bc1;
+            background-color: #f29bc1;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        a.btn:hover {
+            background-color: #e07da5;
+        }
+
+        a {
+            color: #c05a88;
+        }
+    </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your Mood Aura Map</h1>
+
+    <div class="inner-box">
+        {% if aura_image %}
+            <img src="{{ url_for('static', filename=aura_image) }}"
+                 alt="Mood aura map"
+                 class="aura-img">
+        {% else %}
+            <p class="label">
+                No aura map available (not enough data to generate a heatmap).
+            </p>
+        {% endif %}
+
+        {% if aura %}
+            <p class="aura-name">{{ aura.name }}</p>
+            <p>{{ aura.description }}</p>
+        {% else %}
+            <p>Your aura reflects how your moods shift across different listening times and energy levels.</p>
+        {% endif %}
+
+        <p class="label">
+            This map is generated from your listening patterns (replays, variety, and when you listen most).
+        </p>
+    </div>
+
+    <p>
+        <a href="{{ url_for('summary_page') }}" class="btn">
+            Back to summary
+        </a>
+    </p>
+
+    <p class="label">
+        or <a href="{{ url_for('home') }}">analyze another Spotify history file</a>.
+    </p>
+  </div>
+</body>
+</html>

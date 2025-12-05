@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Listening Summary</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+            /* New pastel gradient + centered card like home */
+            background: linear-gradient(135deg, #FFE5EC, #F3E4FF, #CDEBFF, #DDF7D9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        .card {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        h1, h2 {
+            margin-bottom: 0.5em;
+        }
+        .section {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+        .section:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 15px;
+        }
+
+        button, a.btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            background-color: #B2B0E8;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: 500;
+        }
+        button:hover, a.btn:hover {
+            background-color: #a09fd7;
+        }
+        .small-text {
+            font-size: 0.9em;
+            color: #555;
+        }
+        img.chart {
+            max-width: 100%;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .artist-list {
+            list-style: decimal;
+            margin-left: 1.5rem;
+            padding-left: 0.5rem;
+        }
+        .artist-list li {
+            margin-bottom: 4px;
+        }
+        .artist-name {
+            font-weight: 600;
+        }
+        .artist-minutes {
+            color: #555;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your Listening Summary: {{ summary.date_range_title }}</h1>
+    <p class="small-text">{{ summary.date_detail }}</p>
+
+
+    <div class="section">
+        <h2>Basic Listening Stats</h2>
+        <p><strong>Total plays analyzed:</strong> {{ summary.total_plays }}</p>
+        <p><strong>Total time listened:</strong> {{ summary.total_minutes }} minutes</p>
+        <p><strong>First logged track:</strong> {{ summary.first_track }}</p>
+        <p>
+            <strong>Top artist by time:</strong>
+            {{ summary.top_artist_name }} ({{ summary.top_artist_minutes }} minutes)
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Listening Habit Summary</h2>
+        <p><strong>Unique tracks played:</strong> {{ summary.unique_tracks }}</p>
+        <p><strong>Variety score:</strong> {{ summary.variety_score }} (0–1 scale)</p>
+        <p><strong>Top-10 tracks share:</strong> {{ summary.top10_share }} of all plays</p>
+        <p><strong>When you listen most:</strong> {{ summary.listening_most }}</p>
+        <p>{{ summary.repeat_text }}</p>
+    </div>
+
+    <div class="section">
+        <h2>Your Top Artists</h2>
+        {% if top_artists_image %}
+            <img src="{{ url_for('static', filename=top_artists_image) }}"
+                 alt="Top artists chart"
+                 class="chart">
+        {% endif %}
+
+        <ol class="artist-list">
+            {% for artist, minutes in top_artists %}
+                <li>
+                    <span class="artist-name">{{ artist }}</span>
+                    <span class="artist-minutes"> – {{ minutes }} minutes</span>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <p>
+        <a href="{{ url_for('horoscope_page') }}" class="btn">
+            See my music horoscope
+        </a>
+    </p>
+
+    <p class="small-text">
+        or <a href="{{ url_for('home') }}">upload another file</a>.
+    </p>
+  </div>
+</body>
+</html>

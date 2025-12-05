@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Music Horoscope & Aura Analyzer</title>
+
+    <!-- Google Font (example: Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+
+            /* Gradient background just for this page */
+            background: linear-gradient(150deg, #80A1BA, #91C4C3, #B4DEBD, #FFF7DD);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 800px;
+            width: 90%;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }
+
+        p {
+            margin-top: 0.25em;
+        }
+
+        ul {
+            margin-top: 0.5em;
+        }
+
+        .error {
+            color: #d9534f;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        button {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            background-color: #1db954;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #159a45;
+        }
+
+        input[type="file"] {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Spotify Music Horoscope & Aura Analyzer</h1>
+
+        <p>
+            Upload your Spotify Streaming History JSON to generate:
+        </p>
+        <ul>
+            <li>A listening habit summary</li>
+            <li>A music horoscope</li>
+            <li>An MBTI style listener type</li>
+            <li>A mood aura heatmap</li>
+        </ul>
+
+        {% if error_msg %}
+            <p class="error">{{ error_msg }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <label for="history_file"><strong>StreamingHistory JSON file:</strong></label><br>
+            <input type="file" name="history_file" id="history_file" accept=".json"><br><br>
+            <button type="submit">Analyze my music</button>
+        </form>
+    </div>
+</body>
+
+</html>
