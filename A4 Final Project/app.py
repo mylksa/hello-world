@@ -1,4 +1,4 @@
-# Final Profject - Spotify Streaming History Analyzer
+# Final Project - Spotify Streaming History Analyzer
 # Name: Amanda Nguyen
 # Date: 12/13/2025
 
