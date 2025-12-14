@@ -99,11 +99,11 @@
             </p>
         {% endif %}
 
-        {% if aura %}
-            <p class="aura-name">{{ aura.name }}</p>
-            <p>{{ aura.description }}</p>
+        {% if aura_name and aura_desc %}
+            <p class="aura-name">{{ aura_name }}</p>
+            <p>{{ aura_desc }}</p>
         {% else %}
-            <p>Your aura reflects how your moods shift across different listening times and energy levels.</p>
+            <p>Your aura reflects how your moods shift across different listening times.</p>
         {% endif %}
 
         <p class="label">

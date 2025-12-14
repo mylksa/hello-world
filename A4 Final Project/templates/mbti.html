@@ -30,7 +30,6 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
 
-        /* Inner box uses same gradient as background, but soft and semi-transparent */
         .inner-box {
             background: linear-gradient(
                 135deg,
@@ -81,7 +80,7 @@
     <h1>Your Listener Type</h1>
 
     <div class="inner-box">
-        <h2>Type: {{ mbti.type }}</h2>
+        <h2>{{ mbti.type }}</h2>
         <p>{{ mbti.description }}</p>
 
         <p class="label">
